@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MAGAPU DATTA CHARAN | Dynamic Portfolio</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        :root {
+            --bg-light: #F9F9F9; 
+            --text-dark: #1A1A1A; 
+            --accent-color: #2196F3; 
+            --border-light: #D1D1D1; 
+            --card-hover-border: #4CAF50; 
+            --linkedin-blue: #0077B5;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            scroll-behavior: smooth;
+        }
+
+        .section-title {
+            color: var(--accent-color);
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        .highlight-text {
+            color: var(--accent-color);
+            font-weight: 700;
+        }
+
+        .nav-link {
+            color: var(--text-dark);
+            padding: 0.5rem 1rem;
+            border-radius: 0.5rem;
+            transition: color 0.2s, background-color 0.2s;
+            cursor: pointer;
+        }
+
+        .nav-link.active {
+            color: #FFFFFF;
+            background-color: var(--accent-color);
+            font-weight: 600;
+        }
+
+        .nav-link:hover:not(.active) {
+            color: var(--accent-color);
+        }
+
+        .profile-photo {
+            width: 200px;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 6px solid var(--accent-color);
+            box-shadow: 0 0 15px rgba(33, 150, 243, 0.4); 
+            transition: transform 0.5s;
+            background-color: #fff;
+        }
+
+        .profile-photo:hover {
+            transform: scale(1.05);
+        }
+
+        .tab-content-item {
+            display: none;
+            animation: fadeIn 0.5s ease-out;
+        }
+        .tab-content-item.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .card {
+            background-color: #FFFFFF;
+            border: 1px solid var(--border-light);
+            border-top: 5px solid var(--accent-color);
+            transition: border-color 0.3s, box-shadow 0.3s;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        
+        .card:hover {
+             border-color: var(--card-hover-border);
+             box-shadow: 0 4px 15px rgba(33, 150, 243, 0.1); 
+        }
+        
+        .btn-primary { background-color: var(--accent-color); color: white; }
+        .btn-linkedin { background-color: var(--linkedin-blue); color: white; }
+        .btn-linkedin:hover { filter: brightness(1.1); }
+    </style>
+</head>
+<body>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 min-h-screen flex flex-col">
+
+        <header class="text-center py-10 border-b border-gray-300">
+            <div class="flex flex-col md:flex-row items-center justify-center md:space-x-10">
+                <div class="mb-6 md:mb-0">
+                    <img 
+                        src="mdc.jpeg" 
+                        alt="MAGAPU DATTA CHARAN" 
+                        class="profile-photo mx-auto"
+                        onerror="this.src='https://placehold.co/200x200/2196F3/FFFFFF?text=M.D.C'"
+                    >
+                </div>
+                <div>
+                    <h1 class="text-5xl md:text-6xl font-extrabold mb-1" style="color: var(--text-dark);">
+                        MAGAPU DATTA CHARAN
+                    </h1>
+                    <p class="text-xl font-medium" style="color: var(--accent-color);">
+                        Aspiring Software Developer | Computer Science Student (2028)
+                    </p>
+                    <div class="mt-4 text-sm text-gray-600 space-x-4 flex justify-center items-center flex-wrap">
+                        <span>📞 9494656121</span>
+                        <span>|</span>
+                        <span>✉️ magapucharan@gmail.com</span>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <nav class="sticky top-0 z-10 bg-white/90 backdrop-blur-sm shadow-lg py-4 mb-10 rounded-b-xl border-b border-gray-200">
+            <div class="flex flex-wrap justify-center space-x-2 sm:space-x-6 text-sm md:text-base font-semibold">
+                <a class="nav-link active" data-tab="about">01. About</a>
+                <a class="nav-link" data-tab="skills">02. Skills</a>
+                <a class="nav-link" data-tab="projects">03. Projects</a>
+                <a class="nav-link" data-tab="education">04. Education</a>
+                <a class="nav-link" data-tab="personal">05. Profile</a> 
+                <a class="nav-link" data-tab="contact">06. Connect</a>       
+            </div>
+        </nav>
+
+        <section id="content-area" class="flex-grow pb-10">
+            
+            <div id="about" class="tab-content-item active max-w-4xl mx-auto">
+                <h2 class="section-title">About Me & Summary</h2>
+                <div class="p-6 rounded-xl card space-y-5 text-lg">
+                    <p>
+                        I am a dedicated Computer Science student (Roll No. 24A31A0555) at Pragati Engineering College, committed to the practical application of technology and robotics.
+                    </p>
+                    <p>
+                        My growth mindset fuels a constant desire to learn and implement solutions, prioritizing hands-on experience and real-world hardware integration over purely theoretical studies.
+                    </p>
+                    <div class="mt-8 p-4 rounded-xl text-sm" style="background-color: #E3F2FD; border-left: 5px solid var(--accent-color);">
+                        <p class="font-semibold" style="color: var(--accent-color);">Core Proficiencies:</p>
+                        <p class="text-gray-700">Python, Java, C++, C, Data Structures & Algorithms, OOP, AI Tool-Assisted Development.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div id="skills" class="tab-content-item max-w-4xl mx-auto">
+                <h2 class="section-title">Technical Skills</h2>
+                <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
+                    <div class="p-6 rounded-xl card">
+                        <h3 class="text-xl font-bold mb-3" style="color: var(--accent-color);">Programming</h3>
+                        <ul class="list-disc ml-5 text-gray-700 space-y-1">
+                            <li>Python & Java</li>
+                            <li>C & C++</li>
+                            <li>Basic Web (HTML/JS)</li>
+                        </ul>
+                    </div>
+                    <div class="p-6 rounded-xl card">
+                        <h3 class="text-xl font-bold mb-3" style="color: var(--accent-color);">Robotics/AI</h3>
+                        <ul class="list-disc ml-5 text-gray-700 space-y-1">
+                            <li>AI Behavioral Analysis</li>
+                            <li>Sensor Integration</li>
+                            <li>Hardware Debugging</li>
+                        </ul>
+                    </div>
+                    <div class="p-6 rounded-xl card">
+                        <h3 class="text-xl font-bold mb-3" style="color: var(--accent-color);">Leadership</h3>
+                        <ul class="list-disc ml-5 text-gray-700 space-y-1">
+                            <li>NSS Active Member</li>
+                            <li>Presentation Skills</li>
+                            <li>Fluent in Eng, Hin, Tel</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div id="projects" class="tab-content-item max-w-6xl mx-auto">
+                <h2 class="section-title">Key Projects Showcase</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    
+                    <div class="p-6 card">
+                        <div>
+                            <h3 class="text-2xl font-bold mb-2">1. AI Campus Sentinel</h3>
+                            <p class="text-sm font-medium mb-4 highlight-text">AI Vision, Python, Robotics</p>
+                            <p class="text-gray-600 text-base">Autonomous car robot using AI behavioral analysis to monitor campus discipline. Features an onboard speaker for real-time verbal instructions and independent patrol logic.</p>
+                        </div>
+                    </div>
+
+                    <div class="p-6 card">
+                        <div>
+                            <h3 class="text-2xl font-bold mb-2">2. Visionary Sole</h3>
+                            <p class="text-sm font-medium mb-4 highlight-text">IR Sensors, GPS, Haptic Alerts</p>
+                            <p class="text-gray-600 text-base">Smart shoe for the visually impaired that detects walking threats via IR sensors. Includes GPS, fire sensors, and dual-feedback (voice commands & haptics).</p>
+                        </div>
+                    </div>
+
+                    <div class="p-6 card">
+                        <div>
+                            <h3 class="text-2xl font-bold mb-2">3. Health Watch</h3>
+                            <p class="text-sm font-medium mb-4 highlight-text">IoT, GPS, Python, Biomedical Sensors</p>
+                            <p class="text-gray-600 text-base">
+                                A specialized device integrating mechanical discipline with health monitoring. It tracks heartbeats and BP levels, sending instant alerts to family members and emergency services with precise GPS locations during medical crises.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="p-6 card">
+                        <div>
+                            <h3 class="text-2xl font-bold mb-2">4. Clinic Manager</h3>
+                            <p class="text-sm font-medium mb-4 highlight-text">Python Tkinter, JSON, OOP</p>
+                            <p class="text-gray-600 text-base">Clinic management system acting as an emergency contact interface. Uses JSON for data storage and modular OOP principles for patient records.</p>
+                        </div>
+                    </div>
+
+                    <div class="p-6 card">
+                        <div>
+                            <h3 class="text-2xl font-bold mb-2">5. Agri Grow</h3>
+                            <p class="text-sm font-medium mb-4 highlight-text">Python Flask, Algorithms</p>
+                            <p class="text-gray-600 text-base">A website-like simulation for optimal agricultural resource allocation, focusing on irrigation scheduling and fertilizer recommendation logic.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="education" class="tab-content-item max-w-4xl mx-auto">
+                <h2 class="section-title">Academic Background</h2>
+                <div class="p-6 card mb-6">
+                    <div class="flex justify-between items-start">
+                        <h3 class="text-2xl font-bold" style="color: var(--accent-color);">B.Tech, Computer Science (8.38 CGPA)</h3>
+                        <span class="text-sm font-medium text-gray-600">Expected 2028</span>
+                    </div>
+                    <p class="text-lg">Pragati Engineering College (Roll: 24A31A0555)</p>
+                </div>
+
+                <div class="p-6 card mb-6">
+                    <div class="flex justify-between items-start">
+                        <h3 class="text-2xl font-bold" style="color: var(--accent-color);">Intermediate (94.5%)</h3>
+                        <span class="text-sm font-medium text-gray-600">Completed 2024</span>
+                    </div>
+                    <p class="text-lg">Agastya College</p>
+                </div>
+
+                <div class="p-6 card">
+                    <div class="flex justify-between items-start">
+                        <h3 class="text-2xl font-bold" style="color: var(--accent-color);">10th Grade (567/600)</h3>
+                        <span class="text-sm font-medium text-gray-600">Completed 2022</span>
+                    </div>
+                    <p class="text-lg">Sri Chaitanya Techno School</p>
+                    <p class="text-sm font-bold highlight-text mt-2">Achieved 567 marks (~94.5%) - High Academic Distinction.</p>
+                </div>
+            </div>
+
+            <div id="personal" class="tab-content-item max-w-4xl mx-auto">
+                <h2 class="section-title">Full Profile Details</h2>
+                <div class="p-6 rounded-xl card space-y-6">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div class="p-4 bg-gray-50 rounded-lg">
+                            <p class="text-gray-500 text-xs uppercase tracking-wider">Full Name</p>
+                            <p class="font-bold">MAGAPU DATTA CHARAN</p>
+                        </div>
+                        <div class="p-4 bg-gray-50 rounded-lg">
+                            <p class="text-gray-500 text-xs uppercase tracking-wider">Achievements</p>
+                            <p class="font-bold">NTSE Selectee</p>
+                        </div>
+                        <div class="p-4 bg-gray-50 rounded-lg">
+                            <p class="text-gray-500 text-xs uppercase tracking-wider">Date of Birth</p>
+                            <p class="font-bold">01/07/2007</p>
+                        </div>
+                        <div class="p-4 bg-gray-50 rounded-lg">
+                            <p class="text-gray-500 text-xs uppercase tracking-wider">Blood Group</p>
+                            <p class="font-bold">O Positive</p>
+                        </div>
+                    </div>
+                    <div class="p-4 bg-gray-50 rounded-lg">
+                        <p class="text-gray-500 text-xs uppercase tracking-wider">Permanent Address</p>
+                        <p class="font-bold">7-3-86/1 Pithapuram, Kakinada District - 533450, Andhra Pradesh.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div id="contact" class="tab-content-item max-w-lg mx-auto">
+                <h2 class="section-title">Connect With Me</h2>
+                <div class="p-8 rounded-xl shadow-lg card text-center space-y-4">
+                    <p class="mb-2 text-gray-600">I'm open to collaborations, internships, and networking.</p>
+                    
+                    <a href="https://www.linkedin.com/in/datta-charan-magapu-414342321/" 
+                       target="_blank" 
+                       rel="noopener noreferrer" 
+                       class="nav-link !p-4 btn-linkedin text-white font-bold block transition rounded-lg">
+                         My LinkedIn Profile
+                    </a>
+
+                    <a href="https://docs.google.com/forms/d/e/1FAIpQLSeId49StSdjC4sHCBT9vwZ_TgQNbMgcDulJXYWB0NsL1g_Pag/viewform?usp=header" 
+                       target="_blank" 
+                       rel="noopener noreferrer" 
+                       class="nav-link !p-4 btn-primary text-white font-bold block transition hover:bg-green-600 rounded-lg">
+                         Open Connect Form 
+                    </a>
+                </div>
+            </div>
+            
+        </section>
+        
+        <footer class="text-center py-6 text-sm border-t border-gray-300 mt-10">
+            <p class="text-gray-600">&copy; 2026 MAGAPU DATTA CHARAN. Built with Code and Trust.</p>
+            <p class="text-xs text-gray-400 mt-1">Roll No. 24A31A0555 | Pragati Engineering College</p>
+        </footer>
+    </div>
+
+    <script>
+        const navLinks = document.querySelectorAll('.nav-link');
+        const contentItems = document.querySelectorAll('.tab-content-item');
+
+        function showTab(tabId) {
+            navLinks.forEach(link => link.classList.remove('active'));
+            contentItems.forEach(item => item.classList.remove('active'));
+
+            const activeLink = document.querySelector(`.nav-link[data-tab="${tabId}"]`);
+            if (activeLink) activeLink.classList.add('active');
+
+            const activeContent = document.getElementById(tabId);
+            if (activeContent) {
+                activeContent.classList.add('active');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+        }
+
+        navLinks.forEach(link => {
+            link.addEventListener('click', (e) => {
+                const tabId = e.currentTarget.getAttribute('data-tab');
+                if(tabId) {
+                    history.pushState(null, '', `#${tabId}`);
+                    showTab(tabId);
+                }
+            });
+        });
+
+        window.addEventListener('load', () => {
+            const hash = window.location.hash.substring(1);
+            showTab(hash && document.getElementById(hash) ? hash : 'about');
+        });
+    </script>
+</body>
+</html>
